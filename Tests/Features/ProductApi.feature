@@ -93,6 +93,18 @@ Scenario Outline: POST rejects out-of-range price and stock values
     |   100 |    -1 |
     |    -1 |    -1 |
 
+Scenario Outline: GET rejects undefined numeric ProductType values
+  When I filter products by type "<productType>"
+  Then the response status is 400
+  And the response is a ProductType filter error for "<productType>"
+
+  Examples:
+    | productType |
+    |         123 |
+    |          -1 |
+    |           4 |
+    |      999999 |
+
 Scenario Outline: GET rejects type filters that are not ProductType values
   When I filter products by type "<type>"
   Then the response status is 400
