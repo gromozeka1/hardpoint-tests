@@ -187,6 +187,19 @@ public sealed class ProductApiSteps(ScenarioContext scenarioContext, ProductName
         _ = detail.Should().Contain(text);
     }
 
+    [Then("the response is a ProductType filter error for {string}")]
+    public async Task ThenTheResponseIsAProductTypeFilterErrorFor(string productType)
+    {
+        string contentType = _response.Headers
+            .Where(header => header.Key.Equals("Content-Type", StringComparison.OrdinalIgnoreCase))
+            .Select(header => header.Value)
+            .FirstOrDefault() ?? string.Empty;
+        _ = contentType.Should().StartWith("text/plain");
+
+        string body = await _response.TextAsync();
+        _ = body.Should().Be($"Unknown product type '{productType}'.");
+    }
+
     [Then("the product list contains {string}")]
     public async Task ThenTheProductListContains(string name)
     {

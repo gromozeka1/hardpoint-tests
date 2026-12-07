@@ -12,10 +12,10 @@
 #   docker image inspect gromozeka1/hardpoint-productapi:<tag> --format '{{index .RepoDigests 0}}'
 #   docker image inspect gromozeka1/hardpoint-webapp:<tag>      --format '{{index .RepoDigests 0}}'
 #
-# The digests below were read from the `1.0.0` images and match what CI runs.
+# The digests below were read from the `sha-541b501` images and match what CI runs.
 services:
   productapi:
-    image: gromozeka1/hardpoint-productapi:1.0.0@sha256:59a0041b738c25d9f18d2eb7cc00043eda8bab247254e5aa8b8937432f302346
+    image: gromozeka1/hardpoint-productapi:sha-541b501@sha256:d3c8e8a356033c83f3e2ec32f527db46e9667916ed03aad2ea922d5016d4bb69
 
   webapp:
-    image: gromozeka1/hardpoint-webapp:1.0.0@sha256:b0861c2d2f904fbc03bbf0efd34c6b4611a7b071643ec3862b74fdb5d3bd86d1
+    image: gromozeka1/hardpoint-webapp:sha-541b501@sha256:7face276e3496f684bb1fdae7111969035a1b11228815c9c1bd0ab3040afd70d
